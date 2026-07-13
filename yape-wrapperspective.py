@@ -2,6 +2,12 @@ import cv2
 import numpy as np
 
 img = cv2.imread('input/document.jpg')
+img_original = img.copy()
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+gray = cv2.bilateralFilter(gray, 20, 30, 30)
+edged = cv2.Canny(gray, 10, 20)
+
 
 # Pixel values in the original image
 input_points = np.float32([[83, 18], [342, 53], [14, 389], [295, 436]])
