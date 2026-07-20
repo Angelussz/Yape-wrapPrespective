@@ -1,4 +1,5 @@
 import cv2
+
 import numpy as np
 
 def biggest_contour(contours):
@@ -14,7 +15,7 @@ def biggest_contour(contours):
                 max_area = area
     return biggest
 
-img = cv2.imread('input/yape1.jpg')
+img = cv2.imread('input_yape/photo_02.jpg')
 img_original = img.copy()
 
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -55,12 +56,13 @@ converted_points = np.float32([[0, 0], [max_width, 0], [0, max_height], [max_wid
 matrix = cv2.getPerspectiveTransform(input_points, converted_points)
 img_output = cv2.warpPerspective(img_original, matrix, (max_width, max_height))
 
-
+all_countours = img_original.copy()
+cv2.drawContours(all_countours, contours, -1, (255, 0, 0), 2)
 
 gray = np.stack((gray,)*3, axis= -1)
 edged = np.stack((edged,)*3, axis= -1)
 
-img_hor = np.hstack((img_original, gray, edged, img))
+img_hor = np.hstack((img_original, gray, edged, img,all_countours))
 
 cv2.namedWindow("Contour detection", cv2.WINDOW_NORMAL)
 cv2.namedWindow("Warped perspective", cv2.WINDOW_NORMAL)
